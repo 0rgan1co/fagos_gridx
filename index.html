@@ -1,0 +1,1766 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Phage-Based Antimicrobials · Pitch Feedback</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fafaf7;
+    --bg-soft: #f1f1ec;
+    --panel: rgba(20,24,32,0.035);
+    --panel-strong: rgba(20,24,32,0.07);
+    --border: rgba(20,24,32,0.09);
+    --border-strong: rgba(20,24,32,0.18);
+    --text: #14181e;
+    --text-dim: #4a5159;
+    --text-mute: #8a8f97;
+    --accent: #0d8f73;
+    --accent-2: #2563c4;
+    --yellow: #b07a14;
+    --black-hat: #555a64;
+    --green: #0d8f73;
+    --gradient: linear-gradient(135deg, #0d8f73 0%, #2563c4 100%);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(900px 700px at 8% -10%, rgba(13,143,115,0.10), transparent 60%),
+      radial-gradient(800px 600px at 110% 8%, rgba(37,99,196,0.08), transparent 60%),
+      radial-gradient(700px 500px at 50% 110%, rgba(176,122,20,0.05), transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 28px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* NAV */
+  nav.top {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(16px);
+    background: rgba(250,250,247,0.78);
+    border-bottom: 1px solid var(--border);
+  }
+  nav.top .container {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 14px; padding-bottom: 14px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -0.01em; }
+  .brand .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--gradient); box-shadow: 0 0 14px rgba(13,143,115,0.45); }
+  .nav-links { display: flex; gap: 26px; font-size: 14px; color: var(--text-dim); }
+  .nav-links a { color: inherit; text-decoration: none; transition: color .2s; }
+  .nav-links a:hover { color: var(--text); }
+  @media (max-width: 720px) { .nav-links { display: none; } }
+
+  /* HERO */
+  .hero { padding: 96px 0 72px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px; border: 1px solid var(--border-strong);
+    border-radius: 100px; font-size: 12px; color: var(--text-dim);
+    font-family: 'JetBrains Mono', monospace; letter-spacing: 0.08em;
+    text-transform: uppercase; background: var(--panel);
+  }
+  .eyebrow .pulse { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px rgba(13,143,115,0.7); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+  h1.title {
+    font-size: clamp(40px, 6vw, 72px);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    font-weight: 800;
+    margin: 22px 0 18px;
+  }
+  h1.title .grad {
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .lede {
+    font-size: 19px;
+    color: var(--text-dim);
+    max-width: 720px;
+    line-height: 1.6;
+  }
+  .meta-row {
+    margin-top: 28px;
+    display: flex; flex-wrap: wrap; gap: 16px;
+    font-family: 'JetBrains Mono', monospace; font-size: 12px;
+    color: var(--text-mute); letter-spacing: 0.04em;
+  }
+  .meta-row span { display: inline-flex; align-items: center; gap: 8px; }
+  .meta-row b { color: var(--text); font-weight: 500; }
+
+  .cta-row { margin-top: 36px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 13px 22px; border-radius: 100px;
+    font-size: 14px; font-weight: 600; text-decoration: none;
+    border: 1px solid transparent; cursor: pointer; transition: all .2s;
+  }
+  .btn.primary { background: var(--gradient); color: #ffffff; }
+  .btn.primary:hover { transform: translateY(-1px); box-shadow: 0 10px 30px rgba(13,143,115,0.25); }
+  .btn.ghost { background: var(--panel); color: var(--text); border-color: var(--border-strong); }
+  .btn.ghost:hover { background: var(--panel-strong); }
+
+  /* TLDR */
+  .tldr {
+    margin: 40px 0 0;
+    padding: 32px 36px;
+    background: linear-gradient(180deg, rgba(13,143,115,0.08), rgba(37,99,196,0.06));
+    border: 1px solid var(--border-strong);
+    border-radius: 20px;
+    position: relative;
+  }
+  .tldr::before {
+    content: 'TLDR';
+    position: absolute;
+    top: -10px; left: 28px;
+    background: var(--bg);
+    padding: 0 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .tldr h2 {
+    font-size: 22px;
+    letter-spacing: -0.01em;
+    margin-bottom: 6px;
+  }
+  .tldr .tldr-sub {
+    font-size: 12px;
+    color: var(--text-mute);
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.05em;
+    margin-bottom: 18px;
+  }
+  .tldr-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  @media (max-width: 880px) { .tldr-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 480px) { .tldr-grid { grid-template-columns: 1fr; } }
+  .tldr-tile {
+    padding: 16px;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  .tldr-tile .num {
+    font-size: 24px;
+    font-weight: 800;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .tldr-tile .lbl {
+    font-size: 11px;
+    color: var(--text-mute);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .tldr-body {
+    font-size: 14px;
+    color: var(--text-dim);
+    line-height: 1.65;
+  }
+  .tldr-body b { color: var(--text); font-weight: 600; }
+  .tldr-body em { color: var(--accent); font-style: normal; font-weight: 500; }
+  .tldr-list {
+    margin-top: 14px;
+    display: grid;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-dim);
+  }
+  .tldr-list div {
+    padding: 8px 12px;
+    background: var(--panel);
+    border-radius: 8px;
+    border-left: 2px solid var(--accent);
+  }
+  .tldr-list div b { color: var(--text); }
+
+
+  /* TEAM SECTION */
+  .team-block {
+    margin: 32px 0 0;
+    padding: 36px;
+    background: linear-gradient(135deg, rgba(37,99,196,0.08), rgba(13,143,115,0.06));
+    border: 1px solid var(--border-strong);
+    border-radius: 20px;
+    position: relative;
+  }
+  .team-block::before {
+    content: 'EQUIPO FUNDADOR';
+    position: absolute;
+    top: -10px; left: 28px;
+    background: var(--bg);
+    padding: 0 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--accent-2);
+    font-weight: 700;
+  }
+  .team-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    margin-top: 8px;
+  }
+  @media (max-width: 720px) { .team-grid { grid-template-columns: 1fr; } }
+  .founder-card {
+    padding: 24px;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .founder-avatar {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: var(--gradient);
+    color: #ffffff;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 20px;
+    flex-shrink: 0;
+    letter-spacing: -0.02em;
+  }
+  .founder-card:nth-child(2) .founder-avatar {
+    background: linear-gradient(135deg, #6ea8ff, #b18aff);
+  }
+  .founder-info { flex: 1; min-width: 0; }
+  .founder-name {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 2px;
+  }
+  .founder-role {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-bottom: 10px;
+  }
+  .founder-meta {
+    display: flex; flex-direction: column; gap: 4px;
+    font-size: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text-mute);
+  }
+  .founder-meta a { color: var(--accent); text-decoration: none; }
+  .founder-meta a:hover { text-decoration: underline; }
+  .team-footer {
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: var(--text-dim);
+  }
+  .team-footer .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 4px 12px;
+    border-radius: 100px;
+    background: var(--panel-strong);
+    border: 1px solid var(--border);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--text-dim);
+  }
+
+  /* TOC */
+  .toc {
+    margin: 64px 0 32px;
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--panel);
+  }
+  .toc h4 {
+    font-size: 11px; letter-spacing: 0.18em; color: var(--text-mute);
+    text-transform: uppercase; font-weight: 600; margin-bottom: 16px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .toc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+  .toc-grid a {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 12px; border-radius: 10px;
+    color: var(--text-dim); text-decoration: none;
+    font-size: 14px; transition: all .2s;
+    border: 1px solid transparent;
+  }
+  .toc-grid a:hover { background: var(--panel-strong); color: var(--text); border-color: var(--border); }
+  .toc-grid a .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--text-mute);
+    width: 24px; height: 24px; border-radius: 6px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--panel-strong); border: 1px solid var(--border);
+  }
+
+  /* NAMING SECTION */
+  .name-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 28px;
+  }
+  @media (max-width: 880px) { .name-grid { grid-template-columns: 1fr; } }
+  .name-card {
+    padding: 28px 24px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    transition: all .25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .name-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gradient);
+    opacity: 0;
+    transition: opacity .3s;
+    z-index: 0;
+  }
+  .name-card:hover { transform: translateY(-3px); border-color: var(--border-strong); }
+  .name-card > * { position: relative; z-index: 1; }
+  .name-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--text-mute);
+    letter-spacing: 0.14em; margin-bottom: 12px;
+  }
+  .name-word {
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 6px;
+  }
+  .name-phonetic {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text-mute);
+    margin-bottom: 18px;
+  }
+  .name-tagline {
+    font-size: 14px;
+    color: var(--text);
+    font-weight: 500;
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .name-detail { margin-bottom: 12px; }
+  .name-detail .lbl {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-mute);
+    font-family: 'JetBrains Mono', monospace;
+    margin-bottom: 4px;
+  }
+  .name-detail .val {
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.55;
+  }
+  .name-detail.pros .lbl { color: var(--green); }
+  .name-detail.cons .lbl { color: var(--yellow); }
+  .vote-row {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .vote-btn {
+    flex: 1;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-dim);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all .15s;
+    font-family: inherit;
+  }
+  .vote-btn:hover { color: var(--text); border-color: var(--border-strong); }
+  .vote-btn.voted-nat { background: rgba(13,143,115,0.14); color: var(--accent); border-color: var(--accent); }
+  .vote-btn.voted-dan { background: rgba(37,99,196,0.14); color: var(--accent-2); border-color: var(--accent-2); }
+  .vote-tally {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-mute);
+    margin-top: 8px;
+    text-align: center;
+    letter-spacing: 0.08em;
+  }
+
+  /* SECTION */
+  .section {
+    padding: 56px 0;
+    border-top: 1px solid var(--border);
+  }
+  .section:first-of-type { border-top: none; }
+  .section-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 24px; }
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; color: var(--accent);
+    letter-spacing: 0.1em;
+  }
+  .section-title {
+    font-size: clamp(28px, 3.6vw, 38px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .section-sub {
+    color: var(--text-dim); font-size: 14px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.05em; margin-bottom: 20px;
+  }
+  .pitch-text {
+    padding: 28px 30px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    font-size: 17px;
+    line-height: 1.75;
+    color: var(--text);
+    margin-bottom: 28px;
+    position: relative;
+  }
+  .pitch-text::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 24px; bottom: 24px;
+    width: 3px;
+    background: var(--gradient);
+    border-radius: 0 3px 3px 0;
+  }
+  .pitch-text .duration {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--text-mute);
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .pitch-text em.placeholder { color: var(--accent); font-style: normal; font-weight: 600; }
+  .pitch-empty {
+    padding: 32px;
+    text-align: center;
+    color: var(--text-mute);
+    font-style: italic;
+    border: 1px dashed var(--border-strong);
+    border-radius: 16px;
+    margin-bottom: 28px;
+  }
+
+  /* HATS */
+  .hats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  @media (max-width: 880px) { .hats { grid-template-columns: 1fr; } }
+  .hat {
+    padding: 22px;
+    border-radius: 14px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    transition: all .2s;
+  }
+  .hat:hover { background: var(--panel-strong); border-color: var(--border-strong); }
+  .hat-head {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 14px; padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .hat-icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .hat.yellow .hat-icon { background: rgba(176,122,20,0.12); color: var(--yellow); }
+  .hat.black .hat-icon { background: rgba(85,90,100,0.10); color: var(--black-hat); }
+  .hat.green .hat-icon { background: rgba(13,143,115,0.12); color: var(--green); }
+  .hat-label {
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--text-mute); font-family: 'JetBrains Mono', monospace;
+    margin-bottom: 2px;
+  }
+  .hat-title { font-size: 15px; font-weight: 600; }
+  .hat.yellow .hat-title { color: var(--yellow); }
+  .hat.black .hat-title { color: var(--black-hat); }
+  .hat.green .hat-title { color: var(--green); }
+  .hat ul { list-style: none; padding: 0; margin: 0; }
+  .hat ul li {
+    font-size: 13px; line-height: 1.6;
+    color: var(--text-dim); margin-bottom: 12px;
+    padding-left: 16px; position: relative;
+  }
+  .hat ul li::before {
+    content: '';
+    position: absolute; left: 0; top: 8px;
+    width: 5px; height: 5px; border-radius: 50%;
+    background: currentColor; opacity: 0.5;
+  }
+  .hat.yellow ul li strong { color: var(--yellow); font-weight: 600; }
+  .hat.black ul li strong { color: var(--text); font-weight: 600; }
+  .hat.green ul li strong { color: var(--green); font-weight: 600; }
+
+  /* FEEDBACK FORM */
+  .feedback-block {
+    padding: 24px;
+    border-radius: 14px;
+    background: linear-gradient(180deg, rgba(122,240,200,0.04), rgba(110,168,255,0.04));
+    border: 1px solid var(--border-strong);
+  }
+  .feedback-head {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 16px;
+  }
+  .feedback-head .ic {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: var(--gradient); color: #ffffff;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 14px;
+  }
+  .feedback-head h5 {
+    font-size: 14px; font-weight: 600; color: var(--text);
+  }
+  .feedback-head h5 small {
+    display: block; font-weight: 400; font-size: 12px;
+    color: var(--text-mute); margin-top: 2px;
+  }
+  .name-pills { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+  .pill {
+    cursor: pointer;
+    padding: 6px 14px; border-radius: 100px;
+    font-size: 12px; font-weight: 500;
+    background: var(--panel-strong); border: 1px solid var(--border);
+    color: var(--text-dim);
+    transition: all .15s;
+    font-family: inherit;
+  }
+  .pill:hover { color: var(--text); }
+  .pill.active {
+    background: var(--gradient); color: #ffffff;
+    border-color: transparent; font-weight: 600;
+  }
+  textarea.feedback-input {
+    width: 100%;
+    min-height: 110px;
+    padding: 14px 16px;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.6;
+    resize: vertical;
+    transition: border-color .2s;
+  }
+  textarea.feedback-input:focus {
+    outline: none; border-color: var(--accent);
+  }
+  textarea.feedback-input::placeholder { color: var(--text-mute); }
+  .feedback-actions {
+    margin-top: 12px;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 12px; flex-wrap: wrap;
+  }
+  .feedback-actions .hint {
+    font-size: 12px; color: var(--text-mute);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .save-btn {
+    padding: 10px 18px; border-radius: 100px;
+    border: 1px solid var(--border-strong);
+    background: var(--panel-strong); color: var(--text);
+    font-size: 13px; font-weight: 500; cursor: pointer;
+    transition: all .2s; font-family: inherit;
+  }
+  .save-btn:hover { background: var(--accent); color: #ffffff; border-color: transparent; }
+  .save-btn.saved { background: rgba(13,143,115,0.12); color: var(--accent); border-color: rgba(13,143,115,0.3); }
+
+  /* A/B/C VARIANTS BLOCK */
+  .variants-block {
+    margin-top: 22px;
+    padding: 28px;
+    border-radius: 18px;
+    background: linear-gradient(180deg, rgba(37,99,196,0.06), rgba(13,143,115,0.04));
+    border: 1px solid var(--border-strong);
+  }
+  .variants-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 12px; margin-bottom: 6px;
+  }
+  .variants-head h4 {
+    font-size: 11px; letter-spacing: 0.18em;
+    color: var(--accent); text-transform: uppercase;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .variants-head .source {
+    font-size: 11px; color: var(--text-mute);
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.04em;
+  }
+  .variants-sub {
+    font-size: 13px; color: var(--text-dim);
+    margin-bottom: 18px; line-height: 1.55;
+  }
+  .variant-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 880px) { .variant-cards { grid-template-columns: 1fr; } }
+  .variant-card {
+    padding: 20px;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: all .2s;
+    display: flex; flex-direction: column;
+  }
+  .variant-card:hover { border-color: var(--border-strong); }
+  .variant-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-mute);
+    margin-bottom: 6px;
+    letter-spacing: 0.12em;
+  }
+  .variant-tag .letter {
+    width: 22px; height: 22px; border-radius: 6px;
+    background: var(--panel-strong);
+    color: var(--text);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 12px;
+    border: 1px solid var(--border);
+  }
+  .variant-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+  .variant-text {
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.65;
+    flex: 1;
+    margin-bottom: 14px;
+  }
+  .variant-text em { color: var(--accent); font-style: normal; font-weight: 600; }
+  .variant-note {
+    font-size: 11px;
+    color: var(--text-mute);
+    font-family: 'JetBrains Mono', monospace;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    line-height: 1.5;
+  }
+  .variant-note b { color: var(--text-dim); font-weight: 500; }
+  .variant-vote {
+    display: flex; gap: 8px; margin-top: 12px;
+  }
+  .vvote-btn {
+    flex: 1;
+    padding: 7px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-mute);
+    font-size: 11px; font-weight: 500;
+    cursor: pointer; transition: all .15s;
+    font-family: inherit;
+  }
+  .vvote-btn:hover { color: var(--text); border-color: var(--border-strong); }
+  .vvote-btn.picked-nat { background: rgba(13,143,115,0.14); color: var(--accent); border-color: var(--accent); }
+  .vvote-btn.picked-dan { background: rgba(37,99,196,0.14); color: var(--accent-2); border-color: var(--accent-2); }
+  .variant-tally {
+    margin-top: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-mute);
+    letter-spacing: 0.08em;
+    text-align: center;
+  }
+
+  /* QUESTIONS BLOCK */
+  .questions-wrap {
+    margin: 80px 0 40px;
+  }
+  .q-category {
+    margin-top: 40px;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap;
+  }
+  .q-category:first-of-type { margin-top: 24px; }
+  .q-category h3 {
+    font-size: 20px; font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .q-category .q-cat-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--text-mute);
+    letter-spacing: 0.08em;
+  }
+  .q-card {
+    padding: 22px 24px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--border-strong);
+    border-radius: 12px;
+    margin-bottom: 14px;
+    transition: all .2s;
+  }
+  .q-card:hover { background: var(--panel-strong); }
+  .q-card.bloqueante { border-left-color: #e0413c; }
+  .q-card.importante { border-left-color: var(--yellow); }
+  .q-card.nice { border-left-color: var(--accent-2); }
+  .q-head {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 8px;
+  }
+  .q-priority {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 3px 10px; border-radius: 100px;
+    font-size: 10px; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .q-priority.bloqueante { background: rgba(224,65,60,0.10); color: #c63733; }
+  .q-priority.importante { background: rgba(176,122,20,0.10); color: var(--yellow); }
+  .q-priority.nice { background: rgba(110,168,255,0.12); color: var(--accent-2); }
+  .q-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--text-mute);
+    letter-spacing: 0.1em;
+  }
+  .q-text {
+    font-size: 16px; font-weight: 600;
+    color: var(--text);
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+  .q-context {
+    font-size: 13px; color: var(--text-dim);
+    line-height: 1.55;
+    margin-bottom: 14px;
+  }
+  .q-context b { color: var(--text); font-weight: 500; }
+  .q-actions-row {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 8px;
+  }
+  textarea.q-answer {
+    width: 100%;
+    min-height: 70px;
+    padding: 12px 14px;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.6;
+    resize: vertical;
+    transition: border-color .2s;
+  }
+  textarea.q-answer:focus { outline: none; border-color: var(--accent); }
+  textarea.q-answer::placeholder { color: var(--text-mute); }
+  .q-foot {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 10px;
+    gap: 10px; flex-wrap: wrap;
+  }
+  .q-voter-pills { display: flex; gap: 6px; }
+  .qpill {
+    padding: 4px 10px; border-radius: 100px;
+    font-size: 11px; font-weight: 500;
+    background: var(--panel-strong); border: 1px solid var(--border);
+    color: var(--text-dim);
+    cursor: pointer; transition: all .15s;
+    font-family: inherit;
+  }
+  .qpill.active { background: var(--gradient); color: #ffffff; border-color: transparent; font-weight: 600; }
+  .q-save {
+    padding: 6px 14px; border-radius: 100px;
+    border: 1px solid var(--border-strong);
+    background: transparent; color: var(--text-dim);
+    font-size: 11px; font-weight: 500; cursor: pointer;
+    transition: all .2s; font-family: inherit;
+  }
+  .q-save:hover { color: var(--text); border-color: var(--accent); }
+  .q-save.saved { color: var(--accent); border-color: var(--accent); }
+  .questions-intro {
+    padding: 28px 30px;
+    background: linear-gradient(180deg, rgba(224,65,60,0.06), rgba(176,122,20,0.05));
+    border: 1px solid var(--border-strong);
+    border-radius: 16px;
+    margin-bottom: 24px;
+  }
+  .questions-intro h2 {
+    font-size: 26px; letter-spacing: -0.02em; margin-bottom: 10px;
+  }
+  .questions-intro p { color: var(--text-dim); font-size: 14px; line-height: 1.6; }
+  .legend-row {
+    display: flex; flex-wrap: wrap; gap: 14px;
+    margin-top: 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--text-mute); letter-spacing: 0.06em;
+  }
+  .legend-row span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend-dot { width: 8px; height: 8px; border-radius: 2px; }
+
+  /* SUMMARY */
+  .summary-section {
+    margin: 80px 0 40px;
+    padding: 48px;
+    background: var(--panel);
+    border: 1px solid var(--border-strong);
+    border-radius: 24px;
+  }
+  .summary-section h2 {
+    font-size: 28px; letter-spacing: -0.02em; margin-bottom: 8px;
+  }
+  .summary-section p { color: var(--text-dim); margin-bottom: 24px; }
+  #summaryOutput {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--text-dim);
+    white-space: pre-wrap;
+    max-height: 460px;
+    overflow-y: auto;
+    line-height: 1.7;
+  }
+  .export-row { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+
+  /* FOOTER */
+  footer {
+    padding: 48px 0 64px;
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+    text-align: center;
+    color: var(--text-mute);
+    font-size: 13px;
+  }
+  footer .grad-line {
+    width: 80px; height: 2px;
+    background: var(--gradient);
+    margin: 0 auto 24px;
+    border-radius: 2px;
+  }
+  footer .credit { font-family: 'JetBrains Mono', monospace; letter-spacing: 0.08em; font-size: 11px; text-transform: uppercase; }
+
+  /* Animations */
+  .fade-in { animation: fadeIn .8s ease-out both; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <div class="container">
+    <div class="brand">
+      <span class="dot"></span>
+      <span>PHAGE.AM</span>
+    </div>
+    <div class="nav-links">
+      <a href="#apertura">Pitch</a>
+      <a href="#problema">Problema</a>
+      <a href="#solucion">Solución</a>
+      <a href="#equipo">Equipo</a>
+      <a href="#preguntas">Preguntas</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero fade-in">
+  <div class="container">
+    <span class="eyebrow"><span class="pulse"></span>Pitch en revisión · Refinamiento de 3 minutos</span>
+    <h1 class="title">
+      Convertir proteínas de fagos en la <span class="grad">próxima generación</span> de antimicrobianos.
+    </h1>
+    <p class="lede">
+      Espacio de trabajo para refinar el pitch de Phage-based Antimicrobials, proyecto científico uruguayo liderado por <b>Natalia Echeverría</b> (Facultad de Ciencias · UdelaR) y <b>Daniela Megrian</b> (Institut Pasteur Uruguay). Contiene el pitch completo, feedback IA (3 sombreros), tres alternativas A/B/C por bloque y las preguntas abiertas a resolver antes del próximo refinamiento.
+    </p>
+
+    <div class="meta-row">
+      <span>● <b>3 min</b> de pitch</span>
+      <span>● <b>5 secciones</b> + opcionales</span>
+      <span>● <b>Deep Tech / Antimicrobianos</b></span>
+      <span>● Fecha: <b>Mayo 2026</b></span>
+    </div>
+
+    <div class="cta-row">
+      <a href="#nombre" class="btn primary">Ver propuestas de nombre →</a>
+      <a href="#preguntas" class="btn ghost">Ir a preguntas abiertas</a>
+      <a href="https://docs.google.com/spreadsheets/d/1B6vV3aYK1g7Ld_0llwvUAbNnYHG8YcmQC5tuMUM__n4/edit?usp=sharing" class="btn ghost" target="_blank" rel="noopener">📊 Sheet original ↗</a>
+    </div>
+
+    <div class="toc" style="margin-top: 32px;">
+      <h4>Tabla de contenido</h4>
+      <div class="toc-grid">
+        <a href="#nombre"><span class="num">00</span>Nombre · 3 propuestas</a>
+        <a href="#apertura"><span class="num">01</span>Apertura · 12.4 s</a>
+        <a href="#problema-amplio"><span class="num">02</span>Problema amplio · 30.8 s</a>
+        <a href="#problema-limitacion"><span class="num">03</span>La limitación · 22 s</a>
+        <a href="#solucion-valor"><span class="num">04</span>Propuesta de valor · 32 s</a>
+        <a href="#solucion-tecnica"><span class="num">05</span>Descripción técnica · 28 s</a>
+        <a href="#tendencia"><span class="num">06</span>Tendencia de mercado</a>
+        <a href="#equipo"><span class="num">07</span>Equipo · 20 s</a>
+        <a href="#traccion"><span class="num">08</span>Tracción Now/Next/Later</a>
+        <a href="#cierre"><span class="num">09</span>Cierre · 13.6 s</a>
+        <a href="#preguntas"><span class="num">99</span>Preguntas abiertas</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+
+  <!-- 0. NOMBRE -->
+  <section class="section" id="nombre">
+    <div class="section-head">
+      <span class="section-num">00 / NAMING</span>
+    </div>
+    <h2 class="section-title">3 propuestas de nombre</h2>
+    <p class="section-sub">Para reemplazar el "XXXX" del pitch · votación abierta</p>
+
+    <div class="pitch-text" style="margin-bottom: 32px;">
+      <span class="duration">Por qué urge resolverlo</span>
+      El sheet marca <em class="placeholder">"XXXX"</em> como placeholder en apertura, propuesta de valor y cierre. Tener nombre acordado antes del próximo refinamiento es el desbloqueo más alto-leverage: cambia la apertura, la recordación y el pitch deck completo. Acá hay <b>3 propuestas con rationale</b>, pros, contras y voto guardado por usuaria.
+    </div>
+
+    <div class="name-grid">
+
+      <!-- NAME 1 -->
+      <div class="name-card">
+        <div class="name-num">PROPUESTA 01 · CON FAGOS</div>
+        <div class="name-word">PHAGO</div>
+        <div class="name-phonetic">/FÁ-go/ EN-ES · 5 letras · 2 sílabas</div>
+        <div class="name-tagline">Los devoradores de bacterias, traducidos a medicina.</div>
+
+        <div class="name-detail">
+          <div class="lbl">Etimología</div>
+          <div class="val">Del griego <b>phagein</b> = devorar. Es la raíz directa de <i>phage</i> (los virus que devoran bacterias) y de <i>fagocito</i> (las células que devoran patógenos en el sistema inmune). PHAGO conserva la grafía científica reconocida internacionalmente, pero recortada a 5 letras pronunciables.</div>
+        </div>
+        <div class="name-detail pros">
+          <div class="lbl">A favor</div>
+          <div class="val">Conexión inmediata con la tecnología (cualquier audiencia biotech entiende) · pronunciación idéntica EN/ES /FÁ-go/ · 5 letras · grafía con PH refuerza el origen científico sin sonar a jerga · funciona como nombre corporativo y como prefijo (PHAGO-1, PHAGO Lab, PHAGO OS) · estilo similar a marcas biotech reconocidas (Pfizer, Phyla, Phesi).</div>
+        </div>
+        <div class="name-detail cons">
+          <div class="lbl">En contra</div>
+          <div class="val">Descriptivo — limita futuros pivots fuera de fagos · existen marcas con la raíz "phago" (Phagomed, PhagoMedix) · <b>importante:</b> en castellano coloquial argentino-uruguayo "phago/fago" puede leerse fonéticamente como conjugación vulgar — verificar percepción en focus group local · puede sonar más a producto que a plataforma.</div>
+        </div>      </div>
+
+      <!-- NAME 2 -->
+      <div class="name-card">
+        <div class="name-num">PROPUESTA 02 · IMPACTO</div>
+        <div class="name-word">KURA</div>
+        <div class="name-phonetic">/KÚ-ra/ EN-ES · 4 letras · 2 sílabas</div>
+        <div class="name-tagline">Curar lo que la química ya no puede.</div>
+
+        <div class="name-detail">
+          <div class="lbl">Etimología</div>
+          <div class="val">Sonoramente coincide con <b>"cura"</b> en español, italiano y portugués (raíz latina <i>cura</i> = atención, sanación). En japonés <b>kura</b> significa "almacén / refugio". Doble lectura compatible con LATAM, Europa y Asia. Foco en el resultado, no en el mecanismo.</div>
+        </div>
+        <div class="name-detail pros">
+          <div class="lbl">A favor</div>
+          <div class="val">Pronunciación idéntica EN/ES/PT/IT /KU-ra/ · 4 letras y dos sílabas suaves · evoca <b>el impacto</b> (curación) sin describir la ciencia · funciona como marca corporativa y como prefijo de producto (KURA-1, KURA Bio) · resonancia cálida y humana, contrasta bien con la dureza clínica del sector antibióticos.</div>
+        </div>
+        <div class="name-detail cons">
+          <div class="lbl">En contra</div>
+          <div class="val">Existe <b>Kura Oncology</b> (NASDAQ: KURA, biotech de oncología) y Kura Sushi — <b>colisión potencial alta</b>, verificar disponibilidad legal en antimicrobianos antes de adoptar · "cura" puede sonar demasiado prometedor / poco riguroso para audiencia regulatoria muy conservadora.</div>
+        </div>      </div>
+
+      <!-- NAME 3 -->
+      <div class="name-card">
+        <div class="name-num">PROPUESTA 03 · IMPACTO</div>
+        <div class="name-word">AURA</div>
+        <div class="name-phonetic">/ÁU-ra/ EN-ES · 4 letras · 2 sílabas</div>
+        <div class="name-tagline">Inmunidad invisible. Protección a demanda.</div>
+
+        <div class="name-detail">
+          <div class="lbl">Etimología</div>
+          <div class="val">Del latín <b>aura</b> = brisa, emanación, presencia. Concepto griego/latino del campo invisible que rodea y protege a algo. Mantiene el foco en el resultado (protección, presencia benéfica) sin describir mecanismo.</div>
+        </div>
+        <div class="name-detail pros">
+          <div class="lbl">A favor</div>
+          <div class="val">4 letras y pronunciación idéntica EN/ES /ÁU-ra/ · evoca <b>protección invisible</b>, alineado con el concepto de antimicrobianos dirigidos · sonoro, suave y memorable · familiar en cultura pop ("buena aura") → ayuda al recall · funciona en cualquier idioma sin traducción.</div>
+        </div>
+        <div class="name-detail cons">
+          <div class="lbl">En contra</div>
+          <div class="val"><b>Saturación de marca alta:</b> Aura Health, Aura Frame, Aura Bora, Aura Therapy y decenas más — verificar registro específico en biotech · puede percibirse como wellness / new-age en lugar de Deep Tech · no comunica nada biotech: requiere tagline fuerte para que el inversor entienda qué hacen.</div>
+        </div>      </div>
+
+    </div>
+
+  </section>
+
+  <!-- 1. APERTURA -->
+  <section class="section" id="apertura">
+    <div class="section-head">
+      <span class="section-num">01 / APERTURA</span>
+    </div>
+    <h2 class="section-title">Apertura</h2>
+    <p class="section-sub">12.4 segundos · Hook + presentación</p>
+
+    <div class="pitch-text">
+      <span class="duration">Texto del pitch</span>
+      Buenas tardes. Soy <b>Daniela Megrian</b> y junto a <b>Natalia Echeverría</b> formamos <em class="placeholder">[NOMBRE STARTUP]</em>, una startup uruguaya que busca convertir proteínas de virus que matan bacterias en la próxima generación de antimicrobianos.
+    </div>
+
+    <div class="hats">
+      <div class="hat yellow">
+        <div class="hat-head">
+          <div class="hat-icon">●</div>
+          <div><div class="hat-label">Sombrero amarillo</div><div class="hat-title">Valorar</div></div>
+        </div>
+        <ul>
+          <li><strong>Claridad en la visión:</strong> dirección tecnológica de vanguardia en Deep Tech.</li>
+          <li><strong>Gancho tecnológico:</strong> "proteínas de virus que matan bacterias" establece un mecanismo biológico potente.</li>
+          <li><strong>Definición de categoría:</strong> "próxima generación de antimicrobianos" da ambición global.</li>
+          <li><strong>Autoridad fundacional:</strong> Daniela se presenta y humaniza la propuesta científica.</li>
+        </ul>
+      </div>
+      <div class="hat black">
+        <div class="hat-head">
+          <div class="hat-icon">●</div>
+          <div><div class="hat-label">Sombrero negro</div><div class="hat-title">Criticar</div></div>
+        </div>
+        <ul>
+          <li><strong>Falta de identidad de marca:</strong> "XXXX" debilita recordación y profesionalismo.</li>
+          <li><strong>Ambigüedad de mecanismo:</strong> falta el término preciso (lisinas / endolisinas).</li>
+          <li><strong>Gancho genérico:</strong> no se diferencia de fagos tradicionales ni de antibióticos actuales.</li>
+          <li><strong>Sin validación de mercado:</strong> no aparece patógeno objetivo ni urgencia comercial.</li>
+          <li><strong>Tono académico:</strong> se siente como abstract, no como apertura de pitch de inversión.</li>
+        </ul>
+      </div>
+      <div class="hat green">
+        <div class="hat-head">
+          <div class="hat-icon">●</div>
+          <div><div class="hat-label">Sombrero verde</div><div class="hat-title">Nuevas ideas</div></div>
+        </div>
+        <ul>
+          <li><strong>El Armisticio Biológico:</strong> recuperar la tregua natural usando herramientas de los virus.</li>
+          <li><strong>Software de Supervivencia:</strong> código de seguridad ancestral que ahora podemos ejecutar.</li>
+          <li><strong>Cirugía de Precisión Molecular:</strong> bisturí biológico que no daña el ecosistema celular.</li>
+          <li><strong>Frontera de la Inmunidad Sintética:</strong> de antibióticos químicos ciegos a contramedidas dirigidas.</li>
+        </ul>
+      </div>
+    </div>
+
+
+    <div class="variants-block">
+      <div class="variants-head">
+        <h4>↻ Alternativas A / B / C — Apertura</h4>
+        <span class="source">Lente inversor Deep Tech LATAM</span>
+      </div>
+      <p class="variants-sub">Tres aperturas reescritas: cada una con metáfora real + dato verificable. Sin "revolucionar / paradigma / disruptivo". Frase final del fundador siempre con nombre.</p>
+      <div class="variant-cards">
+        <div class="variant-card">
+          <div class="variant-tag"><span class="letter">A</span> APAGÓN SILENCIOSO</div>
+          <div class="variant-title">Anclaje personal · medicina moderna depende de antibióticos</div>
+          <div class="variant-text">"Cada cesárea, cada quimio, cada trasplante depende hoy de un antibiótico que funcione. Esa cadena se está rompiendo: las bacterias resistentes ya matan <em>1,3 millones de personas al año</em> —más que VIH y malaria juntos—. Somos Natalia Echeverría y Daniela Megrian, científicas uruguayas, y lideramos <em>XXXX</em>. Extraemos las proteínas que los virus llevan 3 mil millones de años usando para matar bacterias, y las convertimos en antimicrobianos dirigidos."</div>
+          <div class="variant-note"><b>Por qué funciona:</b> ancla en cirugías que el inversor conoce (cesárea, quimio). Dato comparativo, no apocalíptico. Posicionamiento en una sola frase.</div>        </div>
+        <div class="variant-card">
+          <div class="variant-tag"><span class="letter">B</span> CARRERA INVERTIDA</div>
+          <div class="variant-title">Ancla histórica · de Fleming a 2050</div>
+          <div class="variant-text">"En 1928 Fleming descubrió que un hongo mataba bacterias. Hoy las bacterias matan al hongo. Los antibióticos están perdiendo eficacia más rápido de lo que la química puede producir nuevos: <em>1,3 millones de muertes al año</em>, proyección de <em>10 millones para 2050</em>. En <em>XXXX</em> dejamos de inventar moléculas y empezamos a leer las que la evolución ya optimizó. Somos Natalia Echeverría y Daniela Megrian, fundadoras."</div>
+          <div class="variant-note"><b>Por qué funciona:</b> arco narrativo de 100 años en una frase. Distingue "inventar" vs "leer" — concepto fácil de retener. Cifra de 2050 sigue siendo defendible.</div>        </div>
+        <div class="variant-card">
+          <div class="variant-tag"><span class="letter">C</span> DATO PURO (GRIDX-style)</div>
+          <div class="variant-title">Sobria · sin metáfora, todo dato</div>
+          <div class="variant-text">"Somos Natalia Echeverría y Daniela Megrian, científicas uruguayas y fundadoras de <em>XXXX</em>. Diseñamos antimicrobianos a partir de proteínas codificadas en genomas de virus. El problema: <em>1,3 millones de muertes al año</em> por bacterias resistentes, una industria farmacéutica que abandonó la categoría hace 20 años, y un descubrimiento computacional reciente que nos permite hacerlo sin el costo de los fagos enteros."</div>
+          <div class="variant-note"><b>Por qué funciona:</b> arranque por el fundador → claim → 3 piezas de Why Now en una frase. Cero adorno. Es la apertura que más respeta el lente Peire/GRIDX.</div>        </div>
+      </div>    </div>
+
+  </section>
+
+  <!-- 2A. PROBLEMA AMPLIO -->
+  <section class="section" id="problema-amplio">
+    <div class="section-head"><span class="section-num">02 / PROBLEMA · 2A</span></div>
+    <h2 class="section-title">El problema amplio</h2>
+    <p class="section-sub">30.8 segundos · Dimensionar la amenaza</p>
+
+    <div class="pitch-text">
+      <span class="duration">Texto del pitch</span>
+      La resistencia a los antibióticos es una de las mayores amenazas para la salud global. Hoy se asocia a casi <b>5 millones de muertes al año</b>. Y si no encontramos nuevos abordajes, para <b>2050</b> esa cifra podría duplicarse. El problema es que muchas bacterias ya son resistentes a casi todos los antibióticos disponibles. Además algunas tienen envolturas complejas, que las vuelven aún más difíciles de eliminar: resisten tratamientos, evaden al sistema inmune y persisten en el organismo.
+    </div>
+
+    <div class="hats">
+      <div class="hat yellow">
+        <div class="hat-head"><div class="hat-icon">●</div><div><div class="hat-label">Sombrero amarillo</div><div class="hat-title">Valorar</div></div></div>
+        <ul>
+          <li><strong>Magnitud:</strong> 5M muertes + proyección 2050 = urgencia indiscutible.</li>
+          <li><strong>Relevancia global:</strong> ubica al proyecto como prioridad estratégica de inversión.</li>
+          <li><strong>Especificidad técnica:</strong> envolturas complejas justifican una solución Deep Tech.</li>
+          <li><strong>Identificación de barreras:</strong> evasión del sistema inmune y persistencia.</li>
+          <li><strong>Continuidad narrativa:</strong> fluye de mortalidad a limitación biológica.</li>
+        </ul>
+      </div>
+      <div class="hat black">
+        <div class="hat-head"><div class="hat-icon">●</div><div><div class="hat-label">Sombrero negro</div><div class="hat-title">Criticar</div></div></div>
+        <ul>
+          <li><strong>Estadísticas genéricas:</strong> los 5M y 2050 son cliché del sector.</li>
+          <li><strong>Falta especificidad clínica:</strong> sin patógeno objetivo el problema es inabarcable.</li>
+          <li><strong>Ambigüedad técnica:</strong> "envolturas complejas" no define el reto biológico exacto.</li>
+          <li><strong>Sin métricas de mercado:</strong> falta el costo económico de la ineficiencia actual.</li>
+          <li><strong>Tono institucional:</strong> falta tensión narrativa propia de un pitch.</li>
+        </ul>
+      </div>
+      <div class="hat green">
+        <div class="hat-head"><div class="hat-icon">●</div><div><div class="hat-label">Sombrero verde</div><div class="hat-title">Nuevas ideas</div></div></div>
+        <ul>
+          <li><strong>Algoritmo de la Resistencia:</strong> error de seguridad en el sistema operativo de la salud.</li>
+          <li><strong>Muralla Invisible:</strong> envolturas como armadura inteligente y zona de sombra.</li>
+          <li><strong>Punto de Quiebre Evolutivo:</strong> 2050 = velocidad bacteriana &gt; síntesis química humana.</li>
+          <li><strong>Inercia de los Antibióticos:</strong> apagar un incendio digital con baldes de agua.</li>
+        </ul>
+      </div>
+    </div>
+
+
+    <div class="variants-block">
+      <div class="variants-head">
+        <h4>↻ Alternativas A / B / C — Problema amplio</h4>
+        <span class="source">Lente inversor Deep Tech LATAM</span>
+      </div>
+      <p class="variants-sub">Tres ángulos para dimensionar la urgencia: anclaje personal, datos duros y comparación con COVID. Cifra atribuible (1,3M) reemplaza la "asociada" (5M) que es menos defendible técnicamente.</p>
+      <div class="variant-cards">
+        <div class="variant-card">
+          <div class="variant-tag"><span class="letter">A</span> CADENA ROTA</div>
+          <div class="variant-title">Anclaje personal · cirugías que el inversor conoce</div>
+          <div class="variant-text">"Toda la medicina moderna —cesárea, quimio, trasplante, cirugía de cadera— depende de poder controlar una infección bacteriana. Esa premisa se está cayendo. En 2019, las bacterias resistentes mataron <em>1,3 millones de personas</em>, más que VIH y malaria juntos. Para 2050 podrían matar <em>10 millones al año</em>. Y algunas bacterias tienen envolturas que las hacen invisibles incluso al sistema inmune."</div>
+          <div class="variant-note"><b>Por qué funciona:</b> traduce AMR a cirugías concretas. El inversor LATAM tiene padres/hijos con cesáreas y quimios. Conecta con su vida, no con un paper.</div>        </div>
+        <div class="variant-card">
+          <div class="variant-tag"><span class="letter">B</span> DATOS DUROS</div>
+          <div class="variant-title">GRIDX-style · sin metáfora, todo número</div>
+          <div class="variant-text">"<em>1,3 millones de muertes</em> en 2019 directamente atribuibles a bacterias resistentes. Costo proyectado: <em>USD 100 trillones</em> acumulados hasta 2050. La industria farmacéutica retiró 13 de 17 programas internos de antibióticos en los últimos 20 años. Las bacterias con envolturas complejas resisten todo lo que tenemos: triple cuello de botella —médico, económico y de pipeline."</div>
+          <div class="variant-note"><b>Por qué funciona:</b> 4 datos, 4 ángulos del problema. Cero adjetivos. Cierra con el diagnóstico exacto: el problema no es solo médico, es industrial.</div>        </div>
+        <div class="variant-card">
+          <div class="variant-tag"><span class="letter">C</span> PANDEMIA SILENCIOSA</div>
+          <div class="variant-title">Comparación COVID · alto recall emocional</div>
+          <div class="variant-text">"Mientras el mundo se paralizaba por una pandemia que duró 3 años, otra avanzaba en silencio: sin curva en la TV, sin pico, sin vacuna posible. <em>1,3 millones de muertos al año</em>, más que SIDA, más que malaria. Para 2050 podría matar más que el cáncer. La diferencia: las bacterias mutan constantemente y nuestras envolturas complejas se vuelven invisibles al sistema inmune."</div>
+          <div class="variant-note"><b>Por qué funciona:</b> apela a una experiencia compartida reciente. <b>Riesgo:</b> el frame "silent pandemic" lo usa la WHO desde 2019 — riesgo de cliché en audiencia experta.</div>        </div>
+      </div>    </div>
+
+  </section>
+
+  <!-- 2B. LIMITACIÓN -->
+  <section class="section" id="problema-limitacion">
+    <div class="section-head"><span class="section-num">03 / PROBLEMA · 2B</span></div>
+    <h2 class="section-title">La limitación</h2>
+    <p class="section-sub">22 segundos · Por qué los fagos solos no alcanzan</p>
+
+    <div class="pitch-text">
+      <span class="duration">Texto del pitch</span>
+      Hace más de un siglo que conocemos a los virus que matan bacterias: los <b>fagos</b>. Usarlos como tratamiento es prometedor, pero muchos de ellos son extremadamente específicos. Si la bacteria cambia un detalle de su superficie, el fago puede dejar de atacarla. Eso obliga a desarrollar tratamientos casi personalizados: <b>difíciles de fabricar, escalar y aplicar</b>.
+    </div>
+
+    <div class="hats">
+      <div class="hat yellow">
+        <div class="hat-head"><div class="hat-icon">●</div><div><div class="hat-label">Sombrero amarillo</div><div class="hat-title">Valorar</div></div></div>
+        <ul>
+          <li><strong>Perspectiva histórica:</strong> el problema no es descubrimiento sino limitación técnica.</li>
+          <li><strong>Cuello de botella:</strong> especificidad extrema queda definida con precisión.</li>
+          <li><strong>Impacto industrial:</strong> personalización = fracaso de modelos previos por escalabilidad.</li>
+          <li><strong>Conexión operativa:</strong> el cierre resalta el problema económico detrás de la biología.</li>
+          <li><strong>Lógica de mercado:</strong> de limitación técnica a inviabilidad comercial.</li>
+        </ul>
+      </div>
+      <div class="hat black">
+        <div class="hat-head"><div class="hat-icon">●</div><div><div class="hat-label">Sombrero negro</div><div class="hat-title">Criticar</div></div></div>
+        <ul>
+          <li><strong>Why Now frágil:</strong> no se explica por qué la ventana se abrió justo ahora para ustedes.</li>
+          <li><strong>Techo estructural vago:</strong> falta detalle bioquímico (toxicidad, redox, energética).</li>
+          <li><strong>Validación de fracaso microbiano:</strong> no queda clara la ruptura biotecnológica propia.</li>
+          <li><strong>Clichés:</strong> "caro y contaminante" sin cuantificar diferencial es lugar común.</li>
+          <li><strong>Tensión sin resolución:</strong> diagnóstico de consultoría, no base de empresa.</li>
+        </ul>
+      </div>
+      <div class="hat green">
+        <div class="hat-head"><div class="hat-icon">●</div><div><div class="hat-label">Sombrero verde</div><div class="hat-title">Nuevas ideas</div></div></div>
+        <ul>
+          <li><strong>Hackeo del Chasis:</strong> reescribimos el sistema operativo de la bacteria.</li>
+          <li><strong>Cuello de botella 2022:</strong> la ciencia dio el mapa, construimos la autopista biológica.</li>
+          <li><strong>Superando la inercia:</strong> cepas programadas para prosperar en la producción.</li>
+          <li><strong>Bio-arquitectura de precisión:</strong> ADN como software, costo baja por diseño.</li>
+        </ul>
+      </div>
+    </div>
+
+
+    <div class="variants-block">
+      <div class="variants-head">
+        <h4>↻ Alternativas A / B / C — La limitación</h4>
+        <span class="source">Lente inversor Deep Tech LATAM</span>
+      </div>
+      <p class="variants-sub">Por qué los fagos solos no alcanzaron en 100 años. Tres framings: técnico (cerraduras), económico (unit economics) y de timing (Why now con un avance concreto).</p>
+      <div class="variant-cards">
+        <div class="variant-card">
+          <div class="variant-tag"><span class="letter">A</span> LLAVES Y CERRADURAS</div>
+          <div class="variant-title">Metáfora simple · entendible sin biología</div>
+          <div class="variant-text">"Hace más de un siglo conocemos a los fagos: virus que matan bacterias. Pero cada fago entra por una cerradura específica. Si la bacteria cambia un detalle de la cerradura, el fago se queda afuera. Eso obligó al sector a hacer terapias casi <em>personalizadas</em>: imposibles de fabricar a escala, imposibles de regular como producto masivo."</div>
+          <div class="variant-note"><b>Por qué funciona:</b> traduce especificidad bacteriana a una imagen mecánica (cerradura). El inversor no técnico entiende inmediatamente por qué fracasó.</div>        </div>
+        <div class="variant-card">
+          <div class="variant-tag"><span class="letter">B</span> CUELLO DE BOTELLA ECONÓMICO</div>
+          <div class="variant-title">Unit economics · habla el idioma del inversor</div>
+          <div class="variant-text">"Los fagos no fallaron por biología, fallaron por economía. Son extremadamente específicos para cada cepa bacteriana, lo que obliga a personalizar cada tratamiento. Eso destruye los <em>unit economics</em> y bloquea la aprobación regulatoria. Por eso, a pesar de la eficacia probada en pacientes terminales, los fagos nunca llegaron al mercado masivo."</div>
+          <div class="variant-note"><b>Por qué funciona:</b> reposiciona el problema como industria, no como ciencia. Para un inversor, "fracaso económico, no biológico" es la frase que abre el cheque.</div>        </div>
+        <div class="variant-card">
+          <div class="variant-tag"><span class="letter">C</span> WHY NOW TÉCNICO</div>
+          <div class="variant-title">Avance concreto · no "IA" genérico</div>
+          <div class="variant-text">"Los fagos están bloqueados hace un siglo por un problema específico: cuando la bacteria muta su superficie, el fago entero deja de atacar. Hasta hace 5 años, no se podía saber <em>qué proteína dentro del fago</em> hacía el daño real. Los modelos de lenguaje de proteínas y los predictores estructurales (AlphaFold, ESM) cambiaron eso entre 2021 y 2023. Ahora podemos abrir el capó."</div>
+          <div class="variant-note"><b>Por qué funciona:</b> Why now con nombre y fecha. Cita herramientas que el inversor reconoce (AlphaFold). Posiciona el equipo como first-mover de la ventana técnica.</div>        </div>
+      </div>    </div>
+
+  </section>
+
+  <!-- 3A. PROPUESTA DE VALOR -->
+  <section class="section" id="solucion-valor">
+    <div class="section-head"><span class="section-num">04 / SOLUCIÓN · 3A</span></div>
+    <h2 class="section-title">Propuesta de valor</h2>
+    <p class="section-sub">32 segundos · La hipótesis central</p>
+
+    <div class="pitch-text">
+      <span class="duration">Texto del pitch</span>
+      En <em class="placeholder">[NOMBRE STARTUP]</em> nos preguntamos: <b>¿y si en lugar de usar el virus entero, usáramos solo las proteínas que ese virus emplea naturalmente para atacar a la bacteria?</b> Hasta hace muy pocos años, esas proteínas eran prácticamente indescifrables. Hoy, nuevos modelos computacionales nos permiten explorar millones de proteínas en los genomas de los fagos: proteínas que la evolución optimizó durante miles de millones de años para atacar bacterias. Nuestra plataforma nos permite convertirlas en antimicrobianos dirigidos contra las bacterias que queremos eliminar.
+    </div>
+
+    <div class="hats">
+      <div class="hat yellow">
+        <div class="hat-head"><div class="hat-icon">●</div><div><div class="hat-label">Sombrero amarillo</div><div class="hat-title">Valorar</div></div></div>
+        <ul>
+          <li><strong>Diferenciación estratégica:</strong> sólo las proteínas críticas resuelve manufactura y especificidad.</li>
+          <li><strong>Why Now tecnológico:</strong> los modelos recientes alinean con tesis de inversión Deep Tech.</li>
+          <li><strong>Validación biológica:</strong> proteínas optimizadas por la evolución durante eones.</li>
+          <li><strong>Visión de plataforma:</strong> millones de candidatos → IP de largo plazo.</li>
+          <li><strong>Foco en precisión:</strong> antimicrobianos dirigidos que no destruyen la microbiota.</li>
+        </ul>
+      </div>
+      <div class="hat black">
+        <div class="hat-head"><div class="hat-icon">●</div><div><div class="hat-label">Sombrero negro</div><div class="hat-title">Criticar</div></div></div>
+        <ul>
+          <li><strong>"Desde la raíz" vacío:</strong> falta el cómo científico exacto.</li>
+          <li><strong>Promesas sin sustento:</strong> "más barato y sin techo" sin unit economics.</li>
+          <li><strong>Foco diluido:</strong> mencionar agro / longevidad / oncología abre demasiado el GTM.</li>
+          <li><strong>Purificación ignorada:</strong> grado farmacéutico desde residuos = pesadilla regulatoria.</li>
+          <li><strong>Cliché de plataforma:</strong> inflar valuación antes de validar el primer producto.</li>
+        </ul>
+      </div>
+      <div class="hat green">
+        <div class="hat-head"><div class="hat-icon">●</div><div><div class="hat-label">Sombrero verde</div><div class="hat-title">Nuevas ideas</div></div></div>
+        <ul>
+          <li><strong>Motor de la Evolución:</strong> extraer el código fuente de la naturaleza, no el vehículo entero.</li>
+          <li><strong>Desencriptar el arsenal ancestral:</strong> proteínas como mensajes cifrados que la IA lee.</li>
+          <li><strong>Del manual a la programación biológica:</strong> arquitectura digital de soluciones.</li>
+          <li><strong>Minería de inteligencia biológica:</strong> refinería que transforma el ecosistema viral en salud.</li>
+        </ul>
+      </div>
+    </div>
+
+
+    <div class="variants-block">
+      <div class="variants-head">
+        <h4>↻ Alternativas A / B / C — Propuesta de valor</h4>
+        <span class="source">Lente inversor Deep Tech LATAM</span>
+      </div>
+      <p class="variants-sub">Tres formas de comunicar el insight central. A retiene la pregunta retórica (refinada). B la elimina y va directo. C usa un antes/después con métrica de cambio.</p>
+      <div class="variant-cards">
+        <div class="variant-card">
+          <div class="variant-tag"><span class="letter">A</span> PREGUNTA RETÓRICA</div>
+          <div class="variant-title">Retiene la curiosidad · refinada</div>
+          <div class="variant-text">"En <em>XXXX</em> nos preguntamos: si el problema es que el fago entero falla cuando la bacteria muta, ¿por qué no usar solo la pieza del fago que hace el trabajo de matar? Esas piezas son proteínas. La evolución las optimizó durante 3 mil millones de años. Hoy, por primera vez, podemos explorarlas y modificarlas computacionalmente: nuestra plataforma identifica cuáles son letales y las convierte en antimicrobianos dirigidos."</div>
+          <div class="variant-note"><b>Por qué funciona:</b> la pregunta tiene anclaje real (no es retórica gratis). El "3 mil millones de años" es el dato que justifica el approach.</div>        </div>
+        <div class="variant-card">
+          <div class="variant-tag"><span class="letter">B</span> DECLARATIVA DIRECTA</div>
+          <div class="variant-title">GRIDX-style · qué hacemos, cómo, por qué importa</div>
+          <div class="variant-text">"Nuestra plataforma identifica, dentro del genoma de los fagos, las proteínas específicas que matan bacterias —y las convierte en antimicrobianos a la carta. No usamos el virus entero, usamos solo el componente activo. Eso resuelve el problema de manufactura y permite <em>combinar piezas</em> para cubrir más bacterias con menos productos."</div>
+          <div class="variant-note"><b>Por qué funciona:</b> tres frases, tres claims auditables: qué, cómo, qué destraba. Sin retórica. Encaja perfecto con audiencia Peire/GRIDX.</div>        </div>
+        <div class="variant-card">
+          <div class="variant-tag"><span class="letter">C</span> ANTES / DESPUÉS</div>
+          <div class="variant-title">Cambio de escala · cuantifica la transición</div>
+          <div class="variant-text">"Hasta hace 5 años, descubrir esas proteínas tomaba <em>años por candidato</em>. Hoy las exploramos por <em>millones, in silico</em>. La diferencia: una plataforma que entrena modelos sobre genomas virales para predecir qué proteínas degradan envolturas bacterianas específicas. Pasamos de buscar agujas en pajares a diseñar la aguja."</div>
+          <div class="variant-note"><b>Por qué funciona:</b> métrica de cambio (años → in silico masivo) es lo que un inversor Deep Tech traduce a "ventaja de costo unitario". Termina con una imagen recordable.</div>        </div>
+      </div>    </div>
+
+  </section>
+
+  <!-- 3B. TÉCNICA -->
+  <section class="section" id="solucion-tecnica">
+    <div class="section-head"><span class="section-num">05 / SOLUCIÓN · 3B</span></div>
+    <h2 class="section-title">Descripción técnica</h2>
+    <p class="section-sub">28 segundos · Cómo funciona la plataforma</p>
+
+    <div class="pitch-text">
+      <span class="duration">Texto del pitch</span>
+      Así buscamos <b>precisión</b>: atacar al patógeno sin arrasar con las bacterias beneficiosas. Y a diferencia de un fago entero, estas proteínas pueden modificarse y combinarse para ampliar el tipo de bacterias contra las que funcionan. Nos enfocamos en proteínas capaces de degradar estructuras clave de la envoltura bacteriana. Para encontrarlas, entrenamos modelos computacionales que detectan patrones que sugieren qué proteínas podrían cumplir esa función. Luego probamos su efecto en el laboratorio.
+    </div>
+
+    <div class="hats">
+      <div class="hat yellow">
+        <div class="hat-head"><div class="hat-icon">●</div><div><div class="hat-label">Sombrero amarillo</div><div class="hat-title">Valorar</div></div></div>
+        <ul>
+          <li><strong>Enfoque en precisión:</strong> resuelve la crítica a antibióticos de amplio espectro.</li>
+          <li><strong>Flexibilidad tecnológica:</strong> modificables y combinables = ventaja sobre fagos.</li>
+          <li><strong>Rigor en el mecanismo:</strong> degradar la envoltura da base biológica sólida.</li>
+          <li><strong>Sinergia IA + lab:</strong> flujo Deep Tech moderno y escalable.</li>
+          <li><strong>Claridad metodológica:</strong> el inversor entiende el proceso sin tecnicismos.</li>
+        </ul>
+      </div>
+      <div class="hat black">
+        <div class="hat-head"><div class="hat-icon">●</div><div><div class="hat-label">Sombrero negro</div><div class="hat-title">Criticar</div></div></div>
+        <ul>
+          <li><strong>Sin moat real:</strong> cualquier lab con AlphaFold podría reclamar el mismo proceso.</li>
+          <li><strong>Mecanismo vago:</strong> "estructuras clave" no especifica peptidoglicano vs membrana externa.</li>
+          <li><strong>Falta tracción:</strong> no hay tasa de éxito de predicciones ni actividad lítica.</li>
+          <li><strong>Barreras de escalado ignoradas:</strong> inmunogenicidad, vida media, costos in vivo.</li>
+          <li><strong>IP ambigua:</strong> ¿algoritmo, proteínas quiméricas o chasis? No queda claro.</li>
+        </ul>
+      </div>
+      <div class="hat green">
+        <div class="hat-head"><div class="hat-icon">●</div><div><div class="hat-label">Sombrero verde</div><div class="hat-title">Nuevas ideas</div></div></div>
+        <ul>
+          <li><strong>Bio-arquitectura modular:</strong> Lego biológico que arma una solución por bacteria.</li>
+          <li><strong>Radar de patrones evolutivos:</strong> IA que capta la frecuencia de las debilidades.</li>
+          <li><strong>Desmantelamiento de precisión:</strong> demolición quirúrgica, no destrucción masiva.</li>
+          <li><strong>Ciberseguridad biológica:</strong> parches que preservan la microbiota saludable.</li>
+        </ul>
+      </div>
+    </div>
+
+
+    <div class="variants-block">
+      <div class="variants-head">
+        <h4>↻ Alternativas A / B / C — Descripción técnica</h4>
+        <span class="source">Lente inversor Deep Tech LATAM</span>
+      </div>
+      <p class="variants-sub">Tres niveles de detalle técnico: A para audiencia mixta, B para comité científico (pipeline cuantificado), C con metáfora de software pero anclada en hechos.</p>
+      <div class="variant-cards">
+        <div class="variant-card">
+          <div class="variant-tag"><span class="letter">A</span> PRECISIÓN + MODULARIDAD</div>
+          <div class="variant-title">Audiencia mixta · concepto antes de detalle</div>
+          <div class="variant-text">"Buscamos <em>precisión</em>: atacar al patógeno sin destruir las bacterias beneficiosas. Pero a diferencia de un fago entero, estas proteínas son modificables y combinables — podemos ampliar el espectro a la carta. Nuestro foco: proteínas que degradan estructuras clave de la envoltura bacteriana. Las identificamos con modelos computacionales y validamos en laboratorio."</div>
+          <div class="variant-note"><b>Por qué funciona:</b> dos ventajas (precisión + modularidad) en una frase, después detalle. Mantiene atención de audiencia no técnica.</div>        </div>
+        <div class="variant-card">
+          <div class="variant-tag"><span class="letter">B</span> PIPELINE EN 3 PASOS</div>
+          <div class="variant-title">Comité científico · método auditable</div>
+          <div class="variant-text">"Tres pasos: <em>(1)</em> entrenamos modelos sobre millones de genomas de fagos para detectar firmas de actividad antimicrobiana; <em>(2)</em> priorizamos candidatos por mecanismo y bacteria target; <em>(3)</em> validamos in vitro contra patógenos clínicos. Hoy ya tenemos candidatos con actividad lítica demostrada y un pipeline reproducible."</div>
+          <div class="variant-note"><b>Por qué funciona:</b> 3 pasos numerados = método científico legible. "Actividad lítica demostrada" + "pipeline reproducible" son las dos palabras que un investor de biotech necesita escuchar.</div>        </div>
+        <div class="variant-card">
+          <div class="variant-tag"><span class="letter">C</span> METÁFORA DE LECTURA</div>
+          <div class="variant-title">Anclaje conceptual · "leer" vs "diseñar de cero"</div>
+          <div class="variant-text">"Tratamos al genoma viral como un texto. Nuestros modelos leen millones de proteínas y detectan las que tienen función específica de degradar envolturas bacterianas. Después las testeamos en laboratorio y las modificamos para optimizarlas. No estamos diseñando moléculas de cero: estamos <em>traduciendo</em> moléculas que la evolución ya validó."</div>
+          <div class="variant-note"><b>Por qué funciona:</b> el contraste "diseñar vs traducir" es retenible. Anchor cognitivo fuerte. <b>Riesgo:</b> "texto" puede sonar a metáfora sin sustento si no se respalda con un dato concreto del pipeline.</div>        </div>
+      </div>    </div>
+
+  </section>
+
+  <!-- TENDENCIA OPCIONAL -->
+  <section class="section" id="tendencia">
+    <div class="section-head"><span class="section-num">06 / OPCIONAL</span></div>
+    <h2 class="section-title">Tendencia de mercado</h2>
+    <p class="section-sub">20 segundos · Pendiente de redacción</p>
+
+    <div class="pitch-empty">
+      Esta sección aún no tiene texto definido en el pitch. Es opcional y se puede sumar si queda margen dentro de los 3 minutos.
+    </div>
+
+  </section>
+
+  <!-- 4. EQUIPO -->
+  <section class="section" id="equipo">
+    <div class="section-head"><span class="section-num">07 / EQUIPO</span></div>
+    <h2 class="section-title">Equipo</h2>
+    <p class="section-sub">20 segundos · Credenciales y desriesgue</p>
+
+    <div class="pitch-text">
+      <span class="duration">Texto del pitch</span>
+      <b>Natalia Echeverría</b> (Facultad de Ciencias · UdelaR) y <b>Daniela Megrian</b> (Institut Pasteur Uruguay) llevamos casi <b>diez años</b> estudiando las envolturas bacterianas y los fagos: de qué están hechas, cómo cambian, cómo atacarlas. Publicaciones en <b>Science y Nature</b>. Hoy combinamos esa base con <b>modelos computacionales operativos</b> y <b>candidatos con actividad antimicrobiana validada</b> en el laboratorio.
+    </div>
+
+    <div class="hats">
+      <div class="hat yellow">
+        <div class="hat-head"><div class="hat-icon">●</div><div><div class="hat-label">Sombrero amarillo</div><div class="hat-title">Valorar</div></div></div>
+        <ul>
+          <li><strong>Respaldo científico:</strong> Science y Nature = validación externa indiscutible.</li>
+          <li><strong>Profundidad técnica:</strong> 10 años en envolturas bacterianas = ventaja competitiva.</li>
+          <li><strong>Desriesgue:</strong> modelos operativos + candidatos validados superan la etapa de mayor riesgo.</li>
+          <li><strong>Interdisciplinariedad:</strong> digital + experimental en Deep Tech.</li>
+          <li><strong>Autoridad:</strong> trayectoria en fagos y bacterias garantiza know-how.</li>
+        </ul>
+      </div>
+      <div class="hat black">
+        <div class="hat-head"><div class="hat-icon">●</div><div><div class="hat-label">Sombrero negro</div><div class="hat-title">Criticar</div></div></div>
+        <ul>
+          <li><strong>Falta de nombres:</strong> ¿quién más además de Daniela? El equipo necesita rostros.</li>
+          <li><strong>Sin rol comercial visible:</strong> ¿hay quién lidere business, regulatoria, GTM?</li>
+          <li><strong>Publicaciones sin traducir:</strong> Science y Nature no dicen nada de ventaja de mercado.</li>
+          <li><strong>Sin advisors / partners:</strong> falta señal de ecosistema validado.</li>
+          <li><strong>Tracción difusa:</strong> "candidatos con actividad" debería cuantificarse (cuántos, cuál MIC).</li>
+        </ul>
+      </div>
+      <div class="hat green">
+        <div class="hat-head"><div class="hat-icon">●</div><div><div class="hat-label">Sombrero verde</div><div class="hat-title">Nuevas ideas</div></div></div>
+        <ul>
+          <li><strong>Fin de la era química:</strong> de envenenar a desmantelar con software biológico.</li>
+          <li><strong>Bioconvergencia como estándar:</strong> diseñamos digital antes de tocar el laboratorio.</li>
+          <li><strong>Soberanía sanitaria:</strong> patógenos regionales atendidos por plataforma local.</li>
+          <li><strong>Inmunidad de precisión:</strong> bisturíes moleculares en lugar de daño colateral.</li>
+        </ul>
+      </div>
+    </div>
+
+
+    <div class="variants-block">
+      <div class="variants-head">
+        <h4>↻ Alternativas A / B / C — Equipo</h4>
+        <span class="source">Lente inversor Deep Tech LATAM</span>
+      </div>
+      <p class="variants-sub">Tres formas de presentar el equipo: credenciales puras, "why us" (cruce único de expertises) y tracción cuantificada. Falta el nombre del segundo fundador — clave para resolver antes del pitch.</p>
+      <div class="variant-cards">
+        <div class="variant-card">
+          <div class="variant-tag"><span class="letter">A</span> CREDENCIALES</div>
+          <div class="variant-title">Académica · Science y Nature como ancla</div>
+          <div class="variant-text">"Llevamos casi <em>10 años</em> estudiando las envolturas bacterianas: de qué están hechas, cómo cambian. Publicamos en <em>Science y Nature</em>. Combinamos esa experiencia con trabajo experimental en fagos. Hoy ya tenemos modelos computacionales operativos y candidatos con actividad antimicrobiana validada en laboratorio."</div>
+          <div class="variant-note"><b>Por qué funciona:</b> es la versión actual del pitch, depurada. <b>Riesgo:</b> Peire / GRIDX leen "Nature ≠ ventaja comercial". Conviene complementar.</div>        </div>
+        <div class="variant-card">
+          <div class="variant-tag"><span class="letter">B</span> WHY US</div>
+          <div class="variant-title">Cruce único · qué tres expertises convergen</div>
+          <div class="variant-text">"Somos el cruce de tres expertises que rara vez conviven en un mismo equipo: <em>(1)</em> biología estructural de envolturas bacterianas (Science, Nature), <em>(2)</em> ingeniería de proteínas y bioinformática, <em>(3)</em> trabajo experimental con fagos. Ese cruce es lo que permite este trabajo: no es química, no es solo IA, es biología profunda con herramientas computacionales nuevas."</div>
+          <div class="variant-note"><b>Por qué funciona:</b> responde directamente "why us" sin que se lo pregunten. El "no es solo IA" inocula contra la crítica más común a startups de descubrimiento de fármacos.</div>        </div>
+        <div class="variant-card">
+          <div class="variant-tag"><span class="letter">C</span> TRACCIÓN CUANTIFICADA</div>
+          <div class="variant-title">Métricas · ya no es hipótesis</div>
+          <div class="variant-text">"Equipo: 10 años de investigación en envolturas bacterianas, publicaciones en <em>Science y Nature</em>, <em>modelos computacionales operativos</em>, <em>[N candidatos]</em> con actividad antimicrobiana validada en laboratorio contra <em>[N patógenos]</em>. Ya no es hipótesis: ya tenemos producto en validación."</div>
+          <div class="variant-note"><b>Por qué funciona:</b> formato bullets transformado en prosa. Cada claim es auditable. <b>Pendiente:</b> rellenar los [N] reales antes del pitch — esto destraba el cheque.</div>        </div>
+      </div>    </div>
+
+  </section>
+
+  <!-- TRACCIÓN -->
+  <section class="section" id="traccion">
+    <div class="section-head"><span class="section-num">08 / OPCIONAL</span></div>
+    <h2 class="section-title">Tracción · Now / Next / Later</h2>
+    <p class="section-sub">Pendiente de redacción</p>
+
+    <div class="pitch-empty">
+      Aún sin texto. Sección opcional para mostrar hitos temporales con KPIs verificables (rendimientos, MIC, acuerdos de codesarrollo, capital necesario por etapa).
+    </div>
+
+  </section>
+
+  <!-- 5. CIERRE -->
+  <section class="section" id="cierre">
+    <div class="section-head"><span class="section-num">09 / CIERRE</span></div>
+    <h2 class="section-title">Cierre</h2>
+    <p class="section-sub">13.6 segundos · Última frase</p>
+
+    <div class="pitch-text">
+      <span class="duration">Texto del pitch</span>
+      En <em class="placeholder">[NOMBRE STARTUP]</em>, creemos que la próxima generación de antimicrobianos está escondida en los genomas de fagos. Nuestra propuesta es <b>encontrarla, mejorarla y convertirla en herramientas reales</b> para combatir infecciones bacterianas difíciles de tratar. Gracias.
+    </div>
+
+    <div class="hats">
+      <div class="hat yellow">
+        <div class="hat-head"><div class="hat-icon">●</div><div><div class="hat-label">Sombrero amarillo</div><div class="hat-title">Valorar</div></div></div>
+        <ul>
+          <li><strong>Síntesis de visión:</strong> refuerza la tesis central con elegancia.</li>
+          <li><strong>Orientación a ejecución:</strong> "herramientas reales" aleja del tono académico.</li>
+          <li><strong>Coherencia narrativa:</strong> cierra el círculo de la apertura.</li>
+          <li><strong>Necesidades insatisfechas:</strong> "infecciones difíciles de tratar" valida el mercado.</li>
+          <li><strong>Tono de confianza:</strong> "creemos" y "nuestra propuesta" comunican convicción.</li>
+        </ul>
+      </div>
+      <div class="hat black">
+        <div class="hat-head"><div class="hat-icon">●</div><div><div class="hat-label">Sombrero negro</div><div class="hat-title">Criticar</div></div></div>
+        <ul>
+          <li><strong>Sin ask claro:</strong> falta pedido específico (capital, partner, piloto clínico).</li>
+          <li><strong>Sin métrica final:</strong> no se cierra con un dato que se recuerde.</li>
+          <li><strong>"Difíciles de tratar" amplio:</strong> conviene anclar a un patógeno o indicación.</li>
+          <li><strong>Identidad pendiente:</strong> sigue el "XXXX" sin resolver.</li>
+          <li><strong>Cierre sin call-to-action emocional:</strong> "gracias" desaprovecha los últimos 3 segundos.</li>
+        </ul>
+      </div>
+      <div class="hat green">
+        <div class="hat-head"><div class="hat-icon">●</div><div><div class="hat-label">Sombrero verde</div><div class="hat-title">Nuevas ideas</div></div></div>
+        <ul>
+          <li><strong>Hoja de ruta de soberanía sanitaria:</strong> autonomía biotecnológica como manifiesto.</li>
+          <li><strong>Reloj de la innovación:</strong> Now = motor, Next = ignición, Later = frontera.</li>
+          <li><strong>Escalado de impacto sistémico:</strong> medir éxito por reducción de brecha de salud.</li>
+          <li><strong>De laboratorio a ecosistema:</strong> convertirse en el estándar de biomanufactura regional.</li>
+        </ul>
+      </div>
+    </div>
+
+
+    <div class="variants-block">
+      <div class="variants-head">
+        <h4>↻ Alternativas A / B / C — Cierre</h4>
+        <span class="source">Lente inversor Deep Tech LATAM</span>
+      </div>
+      <p class="variants-sub">El "gracias" desaprovecha los últimos 3 segundos. Tres cierres con ask explícito o número final memorable. Sin "gracias" como última palabra.</p>
+      <div class="variant-cards">
+        <div class="variant-card">
+          <div class="variant-tag"><span class="letter">A</span> VISIÓN + ASK</div>
+          <div class="variant-title">Pide algo concreto</div>
+          <div class="variant-text">"En <em>XXXX</em> creemos que la próxima generación de antimicrobianos está escondida en los genomas de fagos. Ya estamos encontrándola, mejorándola y convirtiéndola en herramientas reales contra infecciones difíciles de tratar. Buscamos <em>[capital seed / partners clínicos / espacio de fermentación]</em> para llevar nuestros primeros 3 candidatos a fase preclínica en 18 meses."</div>
+          <div class="variant-note"><b>Por qué funciona:</b> el inversor no se va sin saber qué le pedís. Define horizonte (18m), métrica (3 candidatos) y categoría de soporte. Permite que ofrezca lo que tiene.</div>        </div>
+        <div class="variant-card">
+          <div class="variant-tag"><span class="letter">B</span> MÉTRICA DE IMPACTO</div>
+          <div class="variant-title">Cierra con un número que se recuerda</div>
+          <div class="variant-text">"Si nuestra plataforma funciona como ya muestra en el laboratorio, podemos generar <em>10 candidatos terapéuticos por año</em> al costo de uno en la industria tradicional. Esa es la diferencia entre tener un antibiótico nuevo cada década y tenerlos a demanda. Eso es lo que estamos construyendo."</div>
+          <div class="variant-note"><b>Por qué funciona:</b> última frase es una ratio (10× / 0,1× costo). El inversor sale con un slide mental de "throughput". <b>Pendiente:</b> validar el "10 candidatos / año" antes de comprometerse.</div>        </div>
+        <div class="variant-card">
+          <div class="variant-tag"><span class="letter">C</span> TRADUCCIÓN, NO INVENCIÓN</div>
+          <div class="variant-title">Cierre tipo manifiesto · ritmo de tres</div>
+          <div class="variant-text">"<em>Tres mil millones de años</em> de evolución viral resolviendo el problema. <em>Cinco años</em> de avances computacionales que nos permiten leerla. <em>Diez años</em> de equipo construyendo el puente. La próxima generación de antimicrobianos no se inventa: se <em>traduce</em>. En XXXX la estamos traduciendo."</div>
+          <div class="variant-note"><b>Por qué funciona:</b> tres datos en escalas distintas (3B años, 5 años, 10 años) que convergen en un acto. "Traducir" vs "inventar" es la frase que viaja. <b>Riesgo:</b> sin ask explícito.</div>        </div>
+      </div>    </div>
+
+  </section>
+
+  <!-- PREGUNTAS PARA RESOLVER -->
+  <section class="questions-wrap" id="preguntas">
+    <div class="section-head" style="margin-bottom: 8px;">
+      <span class="section-num">99 / PREGUNTAS</span>
+    </div>
+
+    <div class="questions-intro">
+      <h2>Preguntas abiertas para Natalia y Daniela</h2>
+      <p>18 preguntas que emergieron del análisis del pitch. Ordenadas por prioridad: las <b>bloqueantes</b> deben resolverse antes del próximo refinamiento; las <b>importantes</b> destraban claridad técnica y comercial; las <b>nice-to-have</b> afinan el cierre.</p>
+      <div class="legend-row">
+        <span><span class="legend-dot" style="background:#ff6b6b"></span> Bloqueante</span>
+        <span><span class="legend-dot" style="background:#f5d76e"></span> Importante</span>
+        <span><span class="legend-dot" style="background:#6ea8ff"></span> Nice-to-have</span>
+      </div>
+    </div>
+
+    <!-- A · BLOQUEANTES -->
+    <div class="q-category">
+      <h3>A · Bloqueantes del pitch</h3>
+      <span class="q-cat-meta">5 preguntas · resolver antes de salir</span>
+    </div>
+
+    <div class="q-card bloqueante" data-q="q1">
+      <div class="q-head"><span class="q-priority bloqueante">Bloqueante</span><span class="q-num">Q1</span></div>
+      <div class="q-text">¿Cuál es el nombre definitivo de la startup?</div>
+      <div class="q-context">Aparece como <b>"XXXX"</b> en apertura, propuesta de valor y cierre. Tres propuestas en sección 00 (LYSENTA · PHAGORA · BACTREX). Antes de adoptar cualquiera, verificar registro de marca y dominio.</div>
+    </div>
+
+    <div class="q-card bloqueante" data-q="q2">
+      <div class="q-head"><span class="q-priority bloqueante">Bloqueante</span><span class="q-num">Q2</span></div>
+      <div class="q-text">¿Quién es el segundo fundador / co-founder? ¿Otros nombres del equipo?</div>
+      <div class="q-context"><b>✓ Resuelto parcialmente:</b> el equipo fundador son <b>Natalia Echeverría</b> (Facultad de Ciencias · UdelaR) y <b>Daniela Megrian</b> (Institut Pasteur Uruguay), ambas científicas. <b>Pendiente:</b> sumar perfil comercial / regulatorio / GTM. Un inversor Deep Tech necesita ver también CFO/CEO o advisor con tracción de negocio. Definir si se incorpora antes del pitch o se posiciona como ask explícito.</div>
+    </div>
+
+    <div class="q-card bloqueante" data-q="q3">
+      <div class="q-head"><span class="q-priority bloqueante">Bloqueante</span><span class="q-num">Q3</span></div>
+      <div class="q-text">¿Cuál es el primer patógeno target específico?</div>
+      <div class="q-context">El pitch dice "bacterias difíciles de tratar". El sombrero negro del sheet ya marcó esto como falla: necesitan anclar a un patógeno concreto. Candidatos típicos: <b>K. pneumoniae</b>, <b>P. aeruginosa</b>, <b>A. baumannii</b>, <b>E. coli MDR</b>. Cada uno define mercado, regulación y partner clínico distinto.</div>
+    </div>
+
+    <div class="q-card bloqueante" data-q="q4">
+      <div class="q-head"><span class="q-priority bloqueante">Bloqueante</span><span class="q-num">Q4</span></div>
+      <div class="q-text">¿Cuántos candidatos con actividad antimicrobiana validada tienen hoy, y contra qué patógenos?</div>
+      <div class="q-context">Necesario para Variante C de "Equipo" (donde dice [N candidatos] / [N patógenos]). Si pueden adjuntar métricas (MIC, IC50, % reducción de CFU), mejor — son los datos que un comité científico va a pedir en Q&A.</div>
+    </div>
+
+    <div class="q-card bloqueante" data-q="q5">
+      <div class="q-head"><span class="q-priority bloqueante">Bloqueante</span><span class="q-num">Q5</span></div>
+      <div class="q-text">¿Cuál es el ask en USD y qué hitos destraba ese capital?</div>
+      <div class="q-context">La variante A del cierre menciona "[capital seed / partners clínicos / espacio de fermentación]". Necesitan número + horizonte (ej: USD 1.5M para 18 meses → 3 candidatos a fase preclínica + 1 acuerdo de codesarrollo). Sin esto, no hay cierre defendible.</div>
+    </div>
+
+    <!-- B · TÉCNICO DEFENSIBLE -->
+    <div class="q-category">
+      <h3>B · Identidad técnica · ¿Por qué ustedes y no otro lab?</h3>
+      <span class="q-cat-meta">4 preguntas · moat técnico</span>
+    </div>
+
+    <div class="q-card importante" data-q="q6">
+      <div class="q-head"><span class="q-priority importante">Importante</span><span class="q-num">Q6</span></div>
+      <div class="q-text">¿Qué tipo de modelos computacionales usan exactamente?</div>
+      <div class="q-context">"Modelos computacionales" es vago. ¿Predictores estructurales (AlphaFold2, ESMFold)? ¿Modelos de lenguaje de proteínas (ESM2)? ¿Modelos propios entrenados desde cero? ¿Combinación? Esto define el Why Now real y la diferenciación frente a quien use solo AlphaFold público.</div>
+    </div>
+
+    <div class="q-card importante" data-q="q7">
+      <div class="q-head"><span class="q-priority importante">Importante</span><span class="q-num">Q7</span></div>
+      <div class="q-text">¿Tienen IP filed? ¿Sobre qué exactamente?</div>
+      <div class="q-context">Tres opciones típicas, todas patentables pero con valoraciones distintas: <b>(1)</b> algoritmo de descubrimiento, <b>(2)</b> proteínas o quimeras específicas, <b>(3)</b> chassis / método de producción. Inversores Deep Tech preguntan esto temprano. Necesitan saber qué proteger antes de salir a contar.</div>
+    </div>
+
+    <div class="q-card importante" data-q="q8">
+      <div class="q-head"><span class="q-priority importante">Importante</span><span class="q-num">Q8</span></div>
+      <div class="q-text">¿Cuál es la tasa de éxito in silico → validación in vitro?</div>
+      <div class="q-context">Métrica clave de un comité de biotech: cuántas predicciones del modelo realmente funcionan en laboratorio. 1/100 vs 1/10 vs 1/3 cambia drásticamente la valoración. Esta cifra muestra que el modelo aprendió algo real, no solo replicó patrones.</div>
+    </div>
+
+    <div class="q-card importante" data-q="q9">
+      <div class="q-head"><span class="q-priority importante">Importante</span><span class="q-num">Q9</span></div>
+      <div class="q-text">¿En qué chassis se producen las proteínas y cuál es el costo unitario proyectado?</div>
+      <div class="q-context">¿<b>E. coli</b>, levadura, expresión libre de células? La producción de proteínas terapéuticas tiene barreras de costo y purificación distintas según el chassis. Costo / dosis vs un antibiótico tradicional (~USD 0.10–10) es lo que define viabilidad comercial.</div>
+    </div>
+
+    <!-- C · MERCADO Y GTM -->
+    <div class="q-category">
+      <h3>C · Mercado y go-to-market</h3>
+      <span class="q-cat-meta">4 preguntas · ¿hay negocio?</span>
+    </div>
+
+    <div class="q-card importante" data-q="q10">
+      <div class="q-head"><span class="q-priority importante">Importante</span><span class="q-num">Q10</span></div>
+      <div class="q-text">¿Cuál es la primera indicación clínica concreta?</div>
+      <div class="q-context">Patógeno (Q3) + indicación clínica = mercado direccionable. Ej: <b>K. pneumoniae</b> + <b>neumonía nosocomial</b> es un mercado, <b>K. pneumoniae</b> + <b>UTI complicada</b> es otro. Distinto FDA pathway, distinto pricing, distinto partner.</div>
+    </div>
+
+    <div class="q-card importante" data-q="q11">
+      <div class="q-head"><span class="q-priority importante">Importante</span><span class="q-num">Q11</span></div>
+      <div class="q-text">¿Modelo de negocio: licensing a farma vs vertical integrado?</div>
+      <div class="q-context">Caminos: <b>(a)</b> descubrir y licenciar candidatos a farma (capital eficiente, exit por royalties / hit milestone payments), <b>(b)</b> integrar verticalmente hasta fase clínica (más capital, mayor upside), <b>(c)</b> híbrido. Cada uno tiene ticket y horizonte muy distintos.</div>
+    </div>
+
+    <div class="q-card importante" data-q="q12">
+      <div class="q-head"><span class="q-priority importante">Importante</span><span class="q-num">Q12</span></div>
+      <div class="q-text">¿Qué comparables públicos relevantes existen?</div>
+      <div class="q-context">Para anclar valoración y diferenciación. Referencias del sector: <b>Locus Biosciences</b> (crispr-fagos), <b>BiomX</b> (fagos), <b>Felix Biotech</b>, <b>Eligo Biosciences</b> (fagos + crispr), <b>Adaptive Phage Therapeutics</b>, <b>Phico Therapeutics</b>. Inversor preguntará por qué ustedes y no ellos.</div>
+    </div>
+
+    <div class="q-card nice" data-q="q13">
+      <div class="q-head"><span class="q-priority nice">Nice-to-have</span><span class="q-num">Q13</span></div>
+      <div class="q-text">¿Hay partner clínico, CRO o KOL identificado?</div>
+      <div class="q-context">Una carta de intención o partnership en discusión con un hospital, una farma, o un KOL relevante en infectología subiría la confianza del inversor. No es bloqueante para seed, pero suma mucho en Series A.</div>
+    </div>
+
+    <!-- D · RIESGOS -->
+    <div class="q-category">
+      <h3>D · Riesgos y anti-tesis · cómo defenderse en Q&A</h3>
+      <span class="q-cat-meta">3 preguntas · objeciones esperables</span>
+    </div>
+
+    <div class="q-card importante" data-q="q14">
+      <div class="q-head"><span class="q-priority importante">Importante</span><span class="q-num">Q14</span></div>
+      <div class="q-text">Inmunogenicidad: ¿cómo se mitiga la respuesta inmune contra las proteínas?</div>
+      <div class="q-context">El sombrero negro lo marcó. Las proteínas de fagos pueden gatillar respuesta inmune neutralizante (especialmente en uso repetido). Mitigaciones conocidas: humanización, PEGylation, vehículos de entrega, vía local en lugar de sistémica. Conviene tener respuesta preparada.</div>
+    </div>
+
+    <div class="q-card importante" data-q="q15">
+      <div class="q-head"><span class="q-priority importante">Importante</span><span class="q-num">Q15</span></div>
+      <div class="q-text">¿Pueden las bacterias desarrollar resistencia a las proteínas también?</div>
+      <div class="q-context">Pregunta inevitable. Las proteínas atacan estructuras conservadas (peptidoglicano, LPS) más difíciles de mutar que un target químico. Pero la resistencia evolutiva siempre es posible. Tener respuesta numérica: tasa de aparición de resistencia in vitro vs antibióticos tradicionales.</div>
+    </div>
+
+    <div class="q-card nice" data-q="q16">
+      <div class="q-head"><span class="q-priority nice">Nice-to-have</span><span class="q-num">Q16</span></div>
+      <div class="q-text">¿Pathway regulatorio? ¿GAIN Act / QIDP designation aplicable?</div>
+      <div class="q-context">FDA tiene incentivos específicos para antimicrobianos contra patógenos resistentes: <b>QIDP designation</b> (Qualified Infectious Disease Product, 5 años extra de exclusividad), <b>LPAD pathway</b> (Limited Population Antibacterial Drug). EMA tiene equivalentes. Conocer esto antes del pitch suma.</div>
+    </div>
+
+    <!-- E · OPS DEL PITCH -->
+    <div class="q-category">
+      <h3>E · Operativas del pitch</h3>
+      <span class="q-cat-meta">2 preguntas · cómo se entrega</span>
+    </div>
+
+    <div class="q-card nice" data-q="q17">
+      <div class="q-head"><span class="q-priority nice">Nice-to-have</span><span class="q-num">Q17</span></div>
+      <div class="q-text">¿Quién presenta? ¿Daniela sola o con co-fundador? ¿Hay slides o demo?</div>
+      <div class="q-context">Tres minutos da para 1 voz + 4–6 slides + opcionalmente un video corto del mecanismo (ej: animación 10s de la proteína degradando la envoltura bacteriana). Un visual de la plataforma vale más que 30 segundos de explicación.</div>
+    </div>
+
+    <div class="q-card nice" data-q="q18">
+      <div class="q-head"><span class="q-priority nice">Nice-to-have</span><span class="q-num">Q18</span></div>
+      <div class="q-text">¿Audiencia exacta y formato de Q&A?</div>
+      <div class="q-context">No es lo mismo pitchear a GRIDX/Indibio (técnicos profundos, harán preguntas de mecanismo molecular) que a un fondo generalista (van a preguntar mercado, exit). Adaptar las variantes A/B/C según audiencia. ¿Cuánto tiempo de Q&A? ¿Pitch 1-on-1 o panel?</div>
+    </div>
+
+  </section>
+
+</div>
+
+<footer>
+  <div class="grad-line"></div>
+  <div class="credit">PHAGE PITCH · LANDING · v2.0</div>
+  <div style="margin-top: 8px;">Construido para Natalia Echeverría y Daniela Megrian · Mayo 2026</div>
+  <div style="margin-top: 12px; font-size: 11px; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.08em;">
+    <a href="https://docs.google.com/spreadsheets/d/1B6vV3aYK1g7Ld_0llwvUAbNnYHG8YcmQC5tuMUM__n4/edit?usp=sharing" target="_blank" rel="noopener" style="color: var(--text-mute); text-decoration: none; border-bottom: 1px dotted var(--border-strong);">📊 Pitch sheet original ↗</a>
+  </div>
+</footer>
+
+<script>
+  // Smooth scroll only; no form interactions
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+</script>
+
+</body>
+</html>
